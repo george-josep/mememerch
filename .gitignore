@@ -1,0 +1,72 @@
+# Meme Merchandise - .gitignore
+
+# Configuration files with sensitive data
+config/database.local.php
+config/config.local.php
+
+# Uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Cache
+cache/
+tmp/
+
+# Vendor (if using Composer)
+vendor/
+
+# Environment files
+.env
+.env.local
+
+# Error logs
+error_log
+php_errors.log
+
+# Backup files
+*.sql.gz
+*.sql.bak
+backups/
+
+# Session files
+sessions/
+
+# Compiled files
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+# Package files
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
