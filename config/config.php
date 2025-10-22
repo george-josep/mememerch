@@ -15,7 +15,31 @@ ini_set('display_errors', 1);
 
 // Site configuration
 define('SITE_NAME', 'Meme Merchandise');
-define('SITE_URL', 'http://localhost/com/');
+
+// Dynamically determine SITE_URL for both localhost and hosting
+if (!defined('SITE_URL')) {
+    $isHttps = (
+        (isset($_SERVER['HTTPS']) && ($_SERVER['HTTPS'] === 'on' || $_SERVER['HTTPS'] == 1)) ||
+        (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
+    );
+    $scheme = $isHttps ? 'https' : 'http';
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+
+    // Compute base path (project subfolder) relative to document root
+    $docRoot = isset($_SERVER['DOCUMENT_ROOT']) ? str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'])) : '';
+    $appRoot = str_replace('\\', '/', realpath(__DIR__ . '/..'));
+    $basePath = '';
+    if ($docRoot && $appRoot && strpos($appRoot, $docRoot) === 0) {
+        $basePath = trim(str_replace($docRoot, '', $appRoot), '/');
+    }
+
+    $baseUrl = $scheme . '://' . $host . '/';
+    if ($basePath !== '') {
+        $baseUrl .= $basePath . '/';
+    }
+    define('SITE_URL', $baseUrl);
+}
+
 define('BASE_PATH', __DIR__ . '/../');
 
 // Pagination
